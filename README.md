@@ -1,18 +1,21 @@
-# PDF Q&A Chatbot (RAG Pipeline)
+# Chat myPDF — RAG Q&A Chatbot (LangChain, Ollama & FAISS)
 
-A Retrieval-Augmented Generation (RAG) application that enables users to upload PDF documents and ask context-aware natural language questions with grounded answers.
+A Retrieval-Augmented Generation (RAG) pipeline that allows users to chat with PDF documents and retrieve context-grounded answers using local LLMs and vector similarity search.
 
 ## Features
-- Automated PDF text extraction and semantic document chunking
-- Vector embedding indexing and similarity retrieval for accurate context lookup
-- Interactive question-answering interface powered by LLMs
+- PDF document loading and text extraction using **PyMuPDF**
+- Semantic text chunking and dense vector embeddings via **Hugging Face**
+- Fast local vector indexing and similarity search with **FAISS**
+- Local LLM response generation powered by **Ollama** and **LangChain**
 
 ## Tech Stack
 - **Language:** Python
-- **Frameworks / Tools:** LlamaIndex, LangChain, Ollama, Gemini API
-- **Techniques:** Retrieval-Augmented Generation (RAG), Vector Embeddings
+- **Orchestration:** LangChain (`langchain-community`, `langchain-huggingface`, `langchain-ollama`)
+- **Vector Store:** FAISS (`faiss-cpu`)
+- **PDF Loader:** PyMuPDF (`pymupdf`)
+- **LLM Runtime:** Ollama
 
 ## How to Run
-1. Install required dependencies:
+1. Install dependencies:
    ```bash
-   pip install llama-index langchain streamlit pypdf
+   pip install -U langchain-community faiss-cpu langchain-huggingface pymupdf langchain-ollama
